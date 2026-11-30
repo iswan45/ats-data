@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API JSON data ATS</title>
+<style>
+  body { font-family: system-ui, Arial, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; color: #1f2937; line-height: 1.5; }
+  code, pre { background: #f3f4f6; border-radius: 4px; padding: 2px 5px; }
+  pre { padding: 12px; overflow-x: auto; }
+  td, th { text-align: left; padding: 4px 10px 4px 0; vertical-align: top; }
+</style>
+</head>
+<body>
+<h1>API JSON data Anak Tidak Sekolah (ATS)</h1>
+<p>Diperbarui otomatis setiap hari dari <a href="https://ats.data.kemendikdasmen.go.id/dasbor/grafik-sebaran">dasbor ATS Kemendikdasmen</a>. File hanya diterbitkan ulang saat data sumber berubah.</p>
+<p id="info">Memuat info…</p>
+<table>
+  <tr><th>File</th><th>Isi</th></tr>
+  <tr><td><a href="wilayah.json">wilayah.json</a></td><td>Provinsi, kab/kota, kecamatan: BPB, DO per tingkat (Kel. A–13), LTM kelas 6 &amp; 9, total</td></tr>
+  <tr><td><a href="sekolah.json">sekolah.json</a></td><td>Satuan pendidikan: NPSN, nama, bentuk, status, kecamatan, DO, LTM, total</td></tr>
+  <tr><td><a href="meta.json">meta.json</a></td><td>Tanggal pemutakhiran dan jumlah baris (ringan, untuk cek perubahan)</td></tr>
+</table>
+<h2>Contoh</h2>
+<pre>import requests
+d = requests.get(location_base + "sekolah.json").json()
+print(d["meta"]["tanggal_pemutakhiran"], len(d["data"]))</pre>
+<script>
+  const base = location.href.replace(/index\.html$/, "");
+  document.querySelector("pre").textContent = document.querySelector("pre").textContent.replace("location_base + ", JSON.stringify(base) + " + ");
+  fetch("meta.json").then(r => r.json()).then(m => {
+    document.getElementById("info").textContent =
+      `Tahun ajaran ${m.tahun_ajaran} · pemutakhiran sumber ${m.tanggal_pemutakhiran} · ditarik ${m.ditarik_pada} · ${m.jumlah_sekolah.toLocaleString("id-ID")} sekolah`;
+  }).catch(() => {});
+</script>
+</body>
+</html>

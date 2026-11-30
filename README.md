@@ -26,4 +26,3 @@ Workflow `.github/workflows/update.yml` jalan setiap hari pukul 05.17 WIB. Kalau
 - Data sekolah = DO/LTM menurut satuan pendidikan terakhir anak, dikelompokkan menurut lokasi sekolah; BPB tidak punya sekolah sehingga tidak ada di file ini.
 - DO tingkat 14 tidak disertakan karena tidak ditampilkan di dasbor.
 - API sumber tidak resmi didokumentasikan; strukturnya bisa berubah sewaktu-waktu. Run yang gagal akan terlihat di tab Actions dan GitHub mengirim email notifikasi.
-# ats-data
